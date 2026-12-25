@@ -1,0 +1,11 @@
+<UserControl x:Class="HelpDesk_ai.Views.CategoriesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="20" MaxWidth="400">
+        <ListBox Height="250" ItemsSource="{Binding Categories}" SelectedItem="{Binding Selected}" DisplayMemberPath="Name"/>
+        <TextBox Text="{Binding Name}"/>
+        <Button Content="Yeni ekle" Command="{Binding AddCommand}"/>
+        <Button Content="Seçileni güncelle" Command="{Binding UpdateCommand}"/>
+        <Button Content="Seçileni sil" Command="{Binding DeleteCommand}"/>
+    </StackPanel>
+</UserControl>

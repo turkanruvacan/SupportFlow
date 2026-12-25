@@ -1,12 +1,20 @@
 ﻿<Window x:Class="HelpDesk_ai.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:HelpDesk_ai"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="HelpDesk AI" Width="1200" Height="720" Background="#F8FAFC" FontFamily="Segoe UI">
+    <DockPanel>
+        <Border DockPanel.Dock="Left" Width="180" Background="#172B46" Visibility="{Binding MenuVisibility}">
+            <StackPanel>
+                <TextBlock Text="HelpDesk AI" Foreground="White" FontSize="22" Margin="12"/>
+                <Button Style="{StaticResource Nav}" Content="Dashboard" Command="{Binding GoCommand}" CommandParameter="Dashboard"/>
+                <Button Style="{StaticResource Nav}" Content="All Tickets" Command="{Binding GoCommand}" CommandParameter="All" Visibility="{Binding StaffVisibility}"/>
+                <Button Style="{StaticResource Nav}" Content="My Tickets" Command="{Binding GoCommand}" CommandParameter="Mine"/>
+                <Button Style="{StaticResource Nav}" Content="New Ticket" Command="{Binding GoCommand}" CommandParameter="New"/>
+                <Button Style="{StaticResource Nav}" Content="Categories" Command="{Binding GoCommand}" CommandParameter="Categories" Visibility="{Binding AdminVisibility}"/>
+                <Button Style="{StaticResource Nav}" Content="Reports" Command="{Binding GoCommand}" CommandParameter="Reports" Visibility="{Binding AdminVisibility}"/>
+                <Button Style="{StaticResource Nav}" Content="Log out" Command="{Binding GoCommand}" CommandParameter="Logout"/>
+            </StackPanel>
+        </Border>
+        <ContentControl Content="{Binding Page}"/>
+    </DockPanel>
 </Window>

@@ -1,0 +1,8 @@
+<UserControl x:Class="HelpDesk_ai.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="20">
+        <TextBlock Text="Dashboard" FontSize="24"/>
+        <TextBlock Text="{Binding Summary, Mode=OneWay}" FontSize="18"/>
+    </StackPanel>
+</UserControl>

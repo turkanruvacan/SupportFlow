@@ -1,0 +1,50 @@
+<UserControl x:Class="HelpDesk_ai.Views.TicketsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel>
+            <WrapPanel DockPanel.Dock="Top">
+                <TextBox Width="180" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"/>
+                <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding Status}"/>
+                <ComboBox ItemsSource="{Binding PriorityFilters}" SelectedItem="{Binding Priority}"/>
+                <ComboBox ItemsSource="{Binding CategoryFilters}" SelectedItem="{Binding Category}" DisplayMemberPath="Name"/>
+                <CheckBox Content="Eskiden yeniye" IsChecked="{Binding OldestFirst}" VerticalAlignment="Center"/>
+            </WrapPanel>
+            <DataGrid ItemsSource="{Binding Tickets}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="No" Binding="{Binding Id}"/>
+                    <DataGridTextColumn Header="Başlık" Binding="{Binding Title}"/>
+                    <DataGridTextColumn Header="Kategori" Binding="{Binding Category.Name}"/>
+                    <DataGridTextColumn Header="Öncelik" Binding="{Binding Priority}"/>
+                    <DataGridTextColumn Header="Durum" Binding="{Binding Status}"/>
+                    <DataGridTextColumn Header="Oluşturan" Binding="{Binding CreatedBy.FullName}"/>
+                    <DataGridTextColumn Header="Atanan" Binding="{Binding AssignedAgent.FullName}"/>
+                    <DataGridTextColumn Header="Tarih" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+        <ScrollViewer Grid.Column="1">
+            <StackPanel Margin="8">
+                <TextBlock Text="{Binding Selected.Title}" FontSize="18" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Selected.Description}" TextWrapping="Wrap"/>
+                <StackPanel Visibility="{Binding StaffVisibility}">
+                    <ComboBox ItemsSource="{Binding Agents}" SelectedItem="{Binding Agent}" DisplayMemberPath="FullName"/>
+                    <Button Content="Ata" Command="{Binding AssignCommand}"/>
+                    <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewPriority}"/>
+                    <Button Content="Önceliği değiştir" Command="{Binding PriorityCommand}"/>
+                    <Button Content="Sonraki durum" Command="{Binding AdvanceCommand}"/>
+                </StackPanel>
+                <TextBlock Text="Yorumlar" FontWeight="Bold"/>
+                <ItemsControl ItemsSource="{Binding Selected.Comments}" DisplayMemberPath="Content"/>
+                <TextBox Text="{Binding CommentText}"/>
+                <Button Content="Yorum ekle" Command="{Binding CommentCommand}"/>
+                <TextBlock Text="Geçmiş" FontWeight="Bold"/>
+                <ItemsControl ItemsSource="{Binding Selected.History}" DisplayMemberPath="Action"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
