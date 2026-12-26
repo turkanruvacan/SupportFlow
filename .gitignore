@@ -1,0 +1,128 @@
+# HelpDesk_ai — Visual Studio, .NET 10, WPF
+# Build outputs, IDE state, user settings, and secrets stay out of Git.
+
+# --- Build results ---
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+*.binlog
+
+# --- Visual Studio ---
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+*.pidb
+*.svclog
+*.scc
+*.vsp
+*.vspx
+*.psess
+*.sap
+
+# --- Visual Studio / MSBuild caches ---
+*.cache
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.ipdb
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.*
+*.lref
+*.baml
+*_MarkupCompile.*
+*.g.cs
+*.g.i.cs
+*.AssemblyInfo.cs
+*.AssemblyInfoInputs.cache
+*.GeneratedMSBuildEditorConfig.editorconfig
+*.GlobalUsings.g.cs
+*.assets.cache
+*.designer.deps.json
+*.designer.runtimeconfig.json
+project.assets.json
+project.nuget.cache
+*.nuget.g.props
+*.nuget.g.targets
+*.nuget.dgspec.json
+
+# --- Test and coverage ---
+[Tt]est[Rr]esult*/
+*.coverage
+*.coveragexml
+*.opencover.xml
+coverage*.json
+coverage*.xml
+BenchmarkDotNet.Artifacts/
+
+# --- NuGet and publish ---
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.pubxml
+*.publishproj
+publish/
+*.[Pp]ublish.xml
+*.azurePubxml
+
+# --- JetBrains Rider / ReSharper ---
+.idea/
+*.sln.iml
+_ReSharper*/
+*.DotSettings.user
+*.[Rr]e[Ss]harper
+
+# --- Sensitive configuration and secrets ---
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.json
+!appsettings.json
+appsettings.*.local.json
+*.pfx
+*.p12
+*.key
+*.snk
+credentials.json
+*.secrets.json
+
+# --- Local tooling ---
+# Ignore editor files inside .vscode, but keep shared launch and task files.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

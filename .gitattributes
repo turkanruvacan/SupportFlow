@@ -1,0 +1,41 @@
+# Normalize text files to LF in the repository.
+# Visual Studio project files stay CRLF in the working tree.
+* text=auto
+
+# C# and WPF source
+*.cs        text diff=csharp
+*.csx       text diff=csharp
+*.xaml      text eol=crlf
+*.resx      text eol=crlf
+
+# MSBuild and solution files
+*.sln       text eol=crlf
+*.slnx      text eol=crlf
+*.csproj    text eol=crlf
+*.vbproj    text eol=crlf
+*.fsproj    text eol=crlf
+*.props     text eol=crlf
+*.targets   text eol=crlf
+*.config    text eol=crlf
+
+# Documentation and data
+*.md        text
+*.json      text
+*.xml       text
+*.txt       text
+*.yml       text
+*.yaml      text
+
+# Binary assets
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.bmp       binary
+*.webp      binary
+*.snk       binary
+*.pfx       binary
+*.dll       binary
+*.exe       binary
+*.pdb       binary
